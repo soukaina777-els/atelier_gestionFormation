@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.Label?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="exrc.atelier_formation.controller.MainController"
+            stylesheets="@style.css">
+
+    <!-- Bandeau titre -->
+    <top>
+        <VBox>
+            <!-- Header -->
+            <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="10">
+                <padding>
+                    <Insets top="10" right="15" bottom="10" left="15"/>
+                </padding>
+
+                <!-- Titre à gauche -->
+                <Label text="🎓 Gestion des formations" styleClass="header-title"/>
+
+                <!-- Espace flexible au milieu -->
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Logo ENSAT à droite -->
+                <ImageView fitWidth="120" preserveRatio="true">
+                    <image>
+                        <Image url="@Ensat.jpg"/>
+                    </image>
+                </ImageView>
+            </HBox>
+
+            <!-- Barre outils formations -->
+            <HBox styleClass="toolbar" alignment="CENTER_LEFT" spacing="10">
+                <padding>
+                    <Insets top="8" right="15" bottom="8" left="15"/>
+                </padding>
+
+                <Label text="Formation :" styleClass="toolbar-label"/>
+                <ComboBox fx:id="formationComboBox" prefWidth="220" styleClass="combo-main"/>
+
+                <Button text="Ajouter"   onAction="#onAddFormation"    styleClass="btn-secondary"/>
+                <Button text="Modifier"  onAction="#onEditFormation"   styleClass="btn-secondary"/>
+                <Button text="Supprimer" onAction="#onDeleteFormation" styleClass="btn-danger"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Moyenne :" styleClass="toolbar-label"/>
+                <Label fx:id="formationAverageLabel" text="-" styleClass="avg-label"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Centre : table des étudiants -->
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+
+            <Label text="Étudiants de la formation" styleClass="section-title"/>
+
+            <TableView fx:id="studentTableView" styleClass="main-table">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="100"/>
+                    <TableColumn fx:id="nameColumn" text="Nom" prefWidth="220"/>
+                    <TableColumn fx:id="moyenneColumn" text="Moyenne" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Bas : actions étudiants -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="footer-bar">
+            <padding>
+                <Insets top="8" right="15" bottom="8" left="15"/>
+            </padding>
+
+            <Button text="Ajouter étudiant"   onAction="#onAddStudent"    styleClass="btn-primary"/>
+            <Button text="Modifier étudiant"  onAction="#onEditStudent"   styleClass="btn-secondary"/>
+            <Button text="Supprimer étudiant" onAction="#onDeleteStudent" styleClass="btn-danger"/>
+        </HBox>
+    </bottom>
+
+
+
+</BorderPane>
